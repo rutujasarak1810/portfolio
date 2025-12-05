@@ -1,25 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import React,{Suspense,lazy} from "react";
+import "./App.css";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+import About from "./component/About";
+import Projects from "./component/Projects";
+import Skills from "./component/Skills";
+import Resume from "./component/Resume";
+import Contact from "./component/Contact";
+
+
+function App(){
+    return(
+        <div className="App">
+            <h1>Hello i'am Rutuja</h1>
+
+            <Suspense fallback={<p>Loading...</p>}>
+            <About/>
+            <Projects/>
+            <Skills/>
+            <Resume/>
+            <Contact/>
+
+            </Suspense>
+        </div>
+    );
 }
-
 export default App;
